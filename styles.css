@@ -1,0 +1,90 @@
+:root {
+  --bg: #f0f5ff;
+  --cell: #ffffff;
+  --cell-border: #1f4f93;
+  --text: #0f264f;
+  --accent: #1f7fdc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 30% 20%, #ffffff, var(--bg));
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app {
+  background: #ffffff;
+  border: 1px solid #d8e0ef;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 420px;
+  width: min(95vw, 420px);
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(26, 37, 72, 0.18);
+}
+
+h1 {
+  margin-top: 0;
+}
+
+#status {
+  margin: 12px 0 14px;
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(80px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--cell-border);
+  border-radius: 10px;
+  background: var(--cell);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform .1s ease, background .2s ease;
+}
+
+.cell:hover {
+  transform: translateY(-2px);
+  background: #f0f8ff;
+}
+
+.cell.disabled {
+  cursor: default;
+  color: #5f759b;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1666b9;
+}
